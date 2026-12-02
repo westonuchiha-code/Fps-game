@@ -1,3 +1,4 @@
+import { chamferBox } from '../render/kit';
 import * as THREE from 'three';
 import { textures, type TexSet } from '../render/textures';
 import { toon, RAMP_WORLD } from '../render/toon';
@@ -51,6 +52,8 @@ export interface BoxOpts extends ShapeOpts {
   rot?: V3;
   /** skip faces: any of 'px','nx','py','ny','pz','nz' */
   skip?: string[];
+  /** corner radius in metres (default: a quarter of the smallest side, at most 6 cm; 0 = sharp) */
+  bevel?: number;
 }
 
 class Batch {
@@ -58,6 +61,7 @@ class Batch {
   nrm: number[] = [];
   uv: number[] = [];
   col: number[] = [];
+  edge: number[] = [];
 }
 
 const CHUNK = 64;
@@ -151,6 +155,7 @@ export class GeoBuilder {
           b.uv.push(uv[0], uv[1]);
           _c.setHex(colors ? colors[k] : base);
           b.col.push(_c.r, _c.g, _c.b);
+          b.edge.push(0);
         }
         if (collide) {
           this.colPos.push(wp[k * 3], wp[k * 3 + 1], wp[k * 3 + 2]);
@@ -168,6 +173,8 @@ export class GeoBuilder {
   /** Axis-aligned (in local space) box. `pos` is the centre. */
   box(o: BoxOpts) {
     const [sx, sy, sz] = o.size;
+    const r = o.bevel ?? Math.min(0.25 * Math.min(sx, sy, sz), 0.06);
+    if (r >= 0.008 && o.visible !== false && !o.skip?.length) return this.roundBox(o, r);
     const hx = sx / 2;
     const hy = sy / 2;
     const hz = sz / 2;
@@ -190,6 +197,53 @@ export class GeoBuilder {
     };
     if (o.rot && (o.rot[0] || o.rot[1] || o.rot[2])) this.at(o.pos, o.rot[1], inner, o.rot[0], o.rot[2]);
     else this.at(o.pos, 0, inner);
+  }
+
+  /**
+   * A box whose visible surface has rounded edges (marked for the toon shader's edge bands); it
+   * collides as the plain box. Colours, AO and UVs follow box(): planar UVs from the face direction.
+   */
+  private roundBox(o: BoxOpts, r: number) {
+    const [sx, sy, sz] = o.size;
+    const ng = chamferBox(sx, sy, sz, r);
+    const pos = ng.getAttribute('position');
+    const nrm = ng.getAttribute('normal');
+    const col = o.color ?? 0xffffff;
+    const ao = o.ao !== false && sy > 0.9;
+    const cLo = new THREE.Color(ao ? this.shadeHex(col, 0.78) : col);
+    const cHi = new THREE.Color(col);
+    const cTop = new THREE.Color(o.topColor ?? col);
+    const cBot = new THREE.Color(this.shadeHex(col, 0.6));
+    const uvs = new Float32Array(pos.count * 2);
+    const cols = new Float32Array(pos.count * 3);
+    const us = 1 / (o.uv ?? 4);
+    const c = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      const z = pos.getZ(i);
+      const ax = Math.abs(nrm.getX(i));
+      const ay = Math.abs(nrm.getY(i));
+      const az = Math.abs(nrm.getZ(i));
+      const [u, v] = ay >= ax && ay >= az ? [x * us, z * us] : ax >= az ? [z * us, y * us] : [x * us, y * us];
+      uvs[i * 2] = u;
+      uvs[i * 2 + 1] = v;
+      if (nrm.getY(i) > 0.7) c.copy(cTop);
+      else if (nrm.getY(i) < -0.7) c.copy(cBot);
+      else c.copy(cLo).lerp(cHi, Math.min(1, Math.max(0, y / sy + 0.5)));
+      cols[i * 3] = c.r;
+      cols[i * 3 + 1] = c.g;
+      cols[i * 3 + 2] = c.b;
+    }
+    ng.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    ng.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+    // mesh() uses the current transform, so draw it inside the box's own placement; the plain
+    // collider is a separate invisible box() from the caller's frame
+    const inner = () => this.mesh(ng, null, { ...o, color: 0xffffff, collide: false });
+    if (o.rot && (o.rot[0] || o.rot[1] || o.rot[2])) this.at(o.pos, o.rot[1], inner, o.rot[0], o.rot[2]);
+    else this.at(o.pos, 0, inner);
+    if (o.collide !== false) this.box({ ...o, visible: false, bevel: 0 });
+    ng.dispose();
   }
 
   /** Box given by min corner + size (handy for floors and walls laid out on a plan). */
@@ -301,6 +355,7 @@ export class GeoBuilder {
     }
     const uv = g.getAttribute('uv');
     const colA = g.getAttribute('color');
+    const edgeA = g.getAttribute('edge');
     const visible = o.visible !== false;
     const collide = o.collide !== false;
     const surf = o.surf ?? MAT_SURF[mat];
@@ -321,6 +376,7 @@ export class GeoBuilder {
         else b.uv.push(pos.getX(i) * uvScale + pos.getZ(i) * uvScale, pos.getY(i) * uvScale);
         if (colA) b.col.push(colA.getX(i) * br, colA.getY(i) * bg, colA.getZ(i) * bb);
         else b.col.push(br, bg, bb);
+        b.edge.push(edgeA ? edgeA.getX(i) : 0);
       }
       if (collide) {
         this.colPos.push(_v.x, _v.y, _v.z);
@@ -366,10 +422,11 @@ export class GeoBuilder {
       geo.setAttribute('normal', new THREE.Float32BufferAttribute(b.nrm, 3));
       geo.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
       geo.setAttribute('color', new THREE.Float32BufferAttribute(b.col, 3));
+      geo.setAttribute('edge', new THREE.Float32BufferAttribute(b.edge, 1));
       geo.computeBoundingSphere();
       geo.computeBoundingBox();
       tris += b.pos.length / 9;
-      const mesh = new THREE.Mesh(geo, toon({ map: tex[matName], vertexColors: true, ramp: RAMP_WORLD }));
+      const mesh = new THREE.Mesh(geo, toon({ map: tex[matName], vertexColors: true, ramp: RAMP_WORLD, edges: true }));
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       mesh.name = 'static:' + key;

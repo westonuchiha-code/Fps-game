@@ -457,3 +457,65 @@ export function setShadows(obj: THREE.Object3D, cast: boolean, receive: boolean)
     o.receiveShadow = receive;
   });
 }
+
+/**
+ * A lean chamfered box: six inset faces, a bevel strip along each of the 12 edges and a triangle at
+ * each of the 8 corners (44 triangles). Flat-shaded faces; bevel strips carry `edge` = 1 so the
+ * toon shader draws them as light / shadow bands. Non-indexed, with normals and an `edge` attribute.
+ */
+export function chamferBox(w: number, h: number, d: number, r: number) {
+  const hx = w / 2;
+  const hy = h / 2;
+  const hz = d / 2;
+  r = Math.min(r, hx * 0.49, hy * 0.49, hz * 0.49);
+  const pos: number[] = [];
+  const nrm: number[] = [];
+  const edg: number[] = [];
+  const v = (sx: number, sy: number, sz: number, ix: number, iy: number, iz: number): [number, number, number] =>
+    // corner (sx, sy, sz) pulled in by r along the axes flagged by ix / iy / iz
+    [sx * (hx - ix * r), sy * (hy - iy * r), sz * (hz - iz * r)];
+  const tri = (a: number[], b: number[], c: number[], e: number) => {
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+    const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    // keep it facing away from the centre
+    const cx = a[0] + b[0] + c[0], cy = a[1] + b[1] + c[1], cz = a[2] + b[2] + c[2];
+    if (nx * cx + ny * cy + nz * cz < 0) {
+      [b, c] = [c, b];
+      nx = -nx;
+      ny = -ny;
+      nz = -nz;
+    }
+    const l = Math.hypot(nx, ny, nz) || 1;
+    for (const p of [a, b, c]) {
+      pos.push(p[0], p[1], p[2]);
+      nrm.push(nx / l, ny / l, nz / l);
+      edg.push(e);
+    }
+  };
+  const quad = (a: number[], b: number[], c: number[], dd: number[], e: number) => {
+    tri(a, b, c, e);
+    tri(a, c, dd, e);
+  };
+  const S = [-1, 1];
+  // faces: on axis k, the four corners inset along the other two axes
+  for (const s of S) {
+    quad(v(s, -1, -1, 0, 1, 1), v(s, 1, -1, 0, 1, 1), v(s, 1, 1, 0, 1, 1), v(s, -1, 1, 0, 1, 1), 0);
+    quad(v(-1, s, -1, 1, 0, 1), v(1, s, -1, 1, 0, 1), v(1, s, 1, 1, 0, 1), v(-1, s, 1, 1, 0, 1), 0);
+    quad(v(-1, -1, s, 1, 1, 0), v(1, -1, s, 1, 1, 0), v(1, 1, s, 1, 1, 0), v(-1, 1, s, 1, 1, 0), 0);
+  }
+  // edge strips: along x (signs on y, z), along y, along z
+  for (const a of S)
+    for (const b of S) {
+      quad(v(-1, a, b, 1, 0, 1), v(1, a, b, 1, 0, 1), v(1, a, b, 1, 1, 0), v(-1, a, b, 1, 1, 0), 1);
+      quad(v(a, -1, b, 0, 1, 1), v(a, 1, b, 0, 1, 1), v(a, 1, b, 1, 1, 0), v(a, -1, b, 1, 1, 0), 1);
+      quad(v(a, b, -1, 0, 1, 1), v(a, b, 1, 0, 1, 1), v(a, b, 1, 1, 0, 1), v(a, b, -1, 1, 0, 1), 1);
+    }
+  // corners
+  for (const a of S) for (const b of S) for (const c of S) tri(v(a, b, c, 0, 1, 1), v(a, b, c, 1, 0, 1), v(a, b, c, 1, 1, 0), 1);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+  g.setAttribute('edge', new THREE.Float32BufferAttribute(edg, 1));
+  return g;
+}

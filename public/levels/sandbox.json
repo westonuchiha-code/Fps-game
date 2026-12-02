@@ -38,7 +38,7 @@
    "locked": true
   },
   {
-   "id": "boxdo7u5",
+   "id": "boxlx3h5",
    "type": "box",
    "pos": [
     0,
@@ -56,7 +56,7 @@
    "group": "structure"
   },
   {
-   "id": "boxdo807",
+   "id": "boxlx3o7",
    "type": "box",
    "pos": [
     0,
@@ -74,7 +74,7 @@
    "group": "structure"
   },
   {
-   "id": "boxdo859",
+   "id": "boxlx3t9",
    "type": "box",
    "pos": [
     -40,
@@ -92,7 +92,7 @@
    "group": "structure"
   },
   {
-   "id": "boxdo8ab",
+   "id": "boxlx3yb",
    "type": "box",
    "pos": [
     40,
@@ -110,7 +110,7 @@
    "group": "structure"
   },
   {
-   "id": "boxdo8fd",
+   "id": "boxlx4bd",
    "type": "box",
    "pos": [
     -22,
@@ -129,7 +129,7 @@
    "group": "structure"
   },
   {
-   "id": "rampdo8lj",
+   "id": "ramplx4kj",
    "type": "ramp",
    "pos": [
     -22,
@@ -152,7 +152,7 @@
    "group": "structure"
   },
   {
-   "id": "boxdo8ql",
+   "id": "boxlx4sl",
    "type": "box",
    "pos": [
     -22,
@@ -170,7 +170,7 @@
    "group": "structure"
   },
   {
-   "id": "pdo8vm",
+   "id": "plx4ym",
    "type": "prop",
    "prop": "container",
    "pos": [
@@ -187,7 +187,7 @@
    "color": "#b5442f"
   },
   {
-   "id": "pdo9en",
+   "id": "plx5en",
    "type": "prop",
    "prop": "container",
    "pos": [
@@ -204,7 +204,7 @@
    "color": "#2f6f9f"
   },
   {
-   "id": "pdo9ro",
+   "id": "plx5oo",
    "type": "prop",
    "prop": "container",
    "pos": [
@@ -221,7 +221,7 @@
    "color": "#2e9b8f"
   },
   {
-   "id": "pdoa1p",
+   "id": "plx5yp",
    "type": "prop",
    "prop": "container_open",
    "pos": [
@@ -233,7 +233,7 @@
    "color": "#e0a82e"
   },
   {
-   "id": "pdoaaq",
+   "id": "plx69q",
    "type": "prop",
    "prop": "crate_big",
    "pos": [
@@ -249,7 +249,7 @@
    "group": "cover"
   },
   {
-   "id": "pdoajr",
+   "id": "plx6jr",
    "type": "prop",
    "prop": "crate",
    "pos": [
@@ -260,7 +260,7 @@
    "group": "cover"
   },
   {
-   "id": "pdoars",
+   "id": "plx6ss",
    "type": "prop",
    "prop": "barrier",
    "pos": [
@@ -271,7 +271,7 @@
    "group": "cover"
   },
   {
-   "id": "pdob0t",
+   "id": "plx74t",
    "type": "prop",
    "prop": "barrier",
    "pos": [
@@ -282,7 +282,7 @@
    "group": "cover"
   },
   {
-   "id": "pdob8u",
+   "id": "plx7du",
    "type": "prop",
    "prop": "sandbags",
    "pos": [
@@ -293,7 +293,7 @@
    "group": "cover"
   },
   {
-   "id": "pdobhv",
+   "id": "plx7nv",
    "type": "prop",
    "prop": "pallet_load",
    "pos": [
@@ -304,7 +304,7 @@
    "group": "cover"
   },
   {
-   "id": "pdobrw",
+   "id": "plx7ww",
    "type": "prop",
    "prop": "boxes",
    "pos": [
@@ -315,7 +315,7 @@
    "group": "cover"
   },
   {
-   "id": "pdobzx",
+   "id": "plx84x",
    "type": "prop",
    "prop": "forklift",
    "pos": [
@@ -331,7 +331,7 @@
    "group": "cover"
   },
   {
-   "id": "pdocay",
+   "id": "plx8ey",
    "type": "prop",
    "prop": "lamp",
    "pos": [
@@ -342,7 +342,7 @@
    "group": "cover"
   },
   {
-   "id": "pdockz",
+   "id": "plx8mz",
    "type": "prop",
    "prop": "lamp",
    "pos": [
@@ -353,7 +353,7 @@
    "group": "cover"
   },
   {
-   "id": "pdoct10",
+   "id": "plx8v10",
    "type": "prop",
    "prop": "billboard",
    "pos": [
@@ -365,7 +365,7 @@
    "text": "EVERYTHING MUST GO"
   },
   {
-   "id": "pdod611",
+   "id": "plx9811",
    "type": "prop",
    "prop": "union_sign",
    "pos": [
@@ -381,7 +381,7 @@
    "text": "SANDBOX YARD - LOCAL 404"
   },
   {
-   "id": "boxdodg13",
+   "id": "boxlx9i13",
    "type": "box",
    "pos": [
     28,
@@ -401,7 +401,7 @@
    "group": "structure"
   },
   {
-   "id": "boxdodn15",
+   "id": "boxlx9n15",
    "type": "box",
    "pos": [
     28,
@@ -419,7 +419,7 @@
    "group": "structure"
   },
   {
-   "id": "boxdods17",
+   "id": "boxlx9s17",
    "type": "box",
    "pos": [
     28,
@@ -437,7 +437,7 @@
    "group": "structure"
   },
   {
-   "id": "boxdody19",
+   "id": "boxlx9x19",
    "type": "box",
    "pos": [
     34.25,
@@ -455,7 +455,7 @@
    "group": "structure"
   },
   {
-   "id": "endoe31a",
+   "id": "enlxa21a",
    "type": "enemy",
    "kind": "assoc",
    "pos": [
@@ -484,7 +484,7 @@
    ]
   },
   {
-   "id": "endoec1b",
+   "id": "enlxaj1b",
    "type": "enemy",
    "kind": "assoc",
    "pos": [
@@ -501,7 +501,7 @@
    "group": "squad A"
   },
   {
-   "id": "endoek1c",
+   "id": "enlxar1c",
    "type": "enemy",
    "kind": "super",
    "pos": [
@@ -518,7 +518,7 @@
    "group": "squad A"
   },
   {
-   "id": "endoex1d",
+   "id": "enlxb81d",
    "type": "enemy",
    "kind": "assoc",
    "pos": [
@@ -536,7 +536,7 @@
    "hold": true
   },
   {
-   "id": "endof51e",
+   "id": "enlxbg1e",
    "type": "enemy",
    "kind": "assoc",
    "pos": [
@@ -554,7 +554,7 @@
    "group": "squad B"
   },
   {
-   "id": "endofc1f",
+   "id": "enlxbn1f",
    "type": "enemy",
    "kind": "assoc",
    "pos": [
@@ -572,7 +572,7 @@
    "group": "squad B"
   },
   {
-   "id": "endofj1g",
+   "id": "enlxbu1g",
    "type": "enemy",
    "kind": "drone",
    "pos": [
@@ -590,7 +590,7 @@
    "group": "squad B"
   },
   {
-   "id": "endofs1h",
+   "id": "enlxc51h",
    "type": "enemy",
    "kind": "manager",
    "pos": [
@@ -609,7 +609,7 @@
    "level": 3
   },
   {
-   "id": "lkdog11i",
+   "id": "lklxcq1i",
    "type": "locker",
    "pos": [
     -22,
@@ -625,7 +625,7 @@
    "name": "deck_locker"
   },
   {
-   "id": "pkdog81j",
+   "id": "pklxcy1j",
    "type": "pickup",
    "kind": "ammo",
    "pos": [
@@ -635,7 +635,7 @@
    ]
   },
   {
-   "id": "pkdogc1k",
+   "id": "pklxd41k",
    "type": "pickup",
    "kind": "health",
    "pos": [
@@ -645,7 +645,7 @@
    ]
   },
   {
-   "id": "pkdogg1l",
+   "id": "pklxde1l",
    "type": "pickup",
    "kind": "ammo",
    "pos": [
@@ -657,7 +657,7 @@
    "amount": 24
   },
   {
-   "id": "pkdogm1m",
+   "id": "pklxdl1m",
    "type": "pickup",
    "kind": "mine",
    "pos": [
@@ -667,7 +667,7 @@
    ]
   },
   {
-   "id": "pkdogr1n",
+   "id": "pklxdp1n",
    "type": "pickup",
    "kind": "cash",
    "pos": [
@@ -677,7 +677,7 @@
    ]
   },
   {
-   "id": "wpdogu1o",
+   "id": "wplxdu1o",
    "type": "weapon",
    "pos": [
     0,
@@ -688,7 +688,7 @@
    "rarity": 1
   },
   {
-   "id": "brdoh31p",
+   "id": "brlxe51p",
    "type": "barrel",
    "pos": [
     8,
@@ -697,7 +697,7 @@
    ]
   },
   {
-   "id": "brdoh71q",
+   "id": "brlxeb1q",
    "type": "barrel",
    "pos": [
     9,
@@ -706,7 +706,7 @@
    ]
   },
   {
-   "id": "brdoha1r",
+   "id": "brlxee1r",
    "type": "barrel",
    "pos": [
     30,
@@ -715,7 +715,7 @@
    ]
   },
   {
-   "id": "vhdohd1s",
+   "id": "vhlxeh1s",
    "type": "vehicle",
    "kind": "teamster",
    "pos": [
@@ -730,7 +730,7 @@
    ]
   },
   {
-   "id": "cpdohi1t",
+   "id": "cplxeo1t",
    "type": "checkpoint",
    "pos": [
     0,
@@ -745,7 +745,7 @@
    "name": "mid_checkpoint"
   },
   {
-   "id": "trdoho1u",
+   "id": "trlxev1u",
    "type": "trigger",
    "pos": [
     -22,
@@ -770,7 +770,7 @@
    "name": "deck_trigger"
   },
   {
-   "id": "trdohz1v",
+   "id": "trlxf81v",
    "type": "trigger",
    "pos": [
     22,
@@ -806,7 +806,7 @@
    "disabled": true
   },
   {
-   "id": "mkdoi91w",
+   "id": "mklxfi1w",
    "type": "marker",
    "pos": [
     32,

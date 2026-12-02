@@ -83,6 +83,8 @@ export interface ToonOpts {
   rim?: number;
   /** sample the model surface atlas per vertex (Kit-built models; see surfaces.ts) */
   surfaces?: boolean;
+  /** draw rounded edges (an `edge` vertex attribute) as light / shadow bands */
+  edges?: boolean;
   name?: string;
 }
 
@@ -104,6 +106,7 @@ export function toon(o: ToonOpts = {}): THREE.MeshToonMaterial {
     o.alphaTest ?? 0,
     o.rim ?? 0,
     o.surfaces ? 1 : 0,
+    o.edges ? 1 : 0,
   ].join('|');
   let m = cache.get(key);
   if (m) return m;
@@ -123,8 +126,17 @@ export function toon(o: ToonOpts = {}): THREE.MeshToonMaterial {
   if (o.name) m.name = o.name;
   const rim = o.rim ?? 0;
   const surf = !!o.surfaces;
-  if (rim > 0 || surf) {
+  const edges = !!o.edges && !surf;
+  if (rim > 0 || surf || edges) {
     m.onBeforeCompile = (shader) => {
+      if (edges) {
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', '#include <common>\nattribute float edge;\nvarying float vEdge;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvEdge = edge;');
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', '#include <common>\nvarying float vEdge;')
+          .replace('#include <opaque_fragment>', EDGE_GLSL_FRAG + '#include <opaque_fragment>');
+      }
       if (surf) {
         shader.uniforms.uAtlas = { value: atlas() };
         shader.uniforms.uSurfScale = { value: SLOT_SCALE };
@@ -149,7 +161,7 @@ export function toon(o: ToonOpts = {}): THREE.MeshToonMaterial {
           );
       }
     };
-    m.customProgramCacheKey = () => 'rim' + rim + (surf ? 'surf' : '');
+    m.customProgramCacheKey = () => 'rim' + rim + (surf ? 'surf' : '') + (edges ? 'edge' : '');
   }
   cache.set(key, m);
   return m;
